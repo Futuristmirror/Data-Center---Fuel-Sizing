@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Fuel System Sizing | Franc Engineering</title>
+    <meta name="description" content="Free generator fuel system sizing calculator for data centers, hospitals, and mission-critical facilities. Size diesel fuel tanks per NFPA 110, NFPA 30, and NFPA 37.">
+    <meta name="keywords" content="generator fuel tank sizing, diesel generator fuel system, data center backup fuel, NFPA 110 fuel requirements, emergency generator fuel storage, day tank sizing calculator, mission critical fuel system, Tier III Tier IV fuel requirements">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-mark">F</div>
+                <div class="logo-text">
+                    <span class="logo-company">Franc Engineering</span>
+                    <span class="logo-tool">Generator Fuel System Sizing</span>
+                </div>
+            </div>
+            <span class="nav-label">Data Center Tools</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <!-- Intro -->
+        <div class="intro">
+            <p>Screening-level fuel system sizing for backup generators at data centers, hospitals, and mission-critical facilities. Calculates storage requirements, day tanks, transfer systems, and piping per NFPA 110, NFPA 30, and NFPA 37.</p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="calculator-grid">
+            <!-- Left Column: Inputs -->
+            <div class="input-column">
+
+                <!-- Project Info Card -->
+                <div class="card" data-card="project-info">
+                    <div class="card-header" data-collapse="project-info">
+                        <div class="card-header-left">
+                            <span class="card-icon">&#128203;</span>
+                            <h2>Project Information</h2>
+                            <span class="badge badge-optional">Optional</span>
+                        </div>
+                        <span class="collapse-icon">&#9662;</span>
+                    </div>
+                    <div class="card-body" id="project-info">
+                        <div class="form-group">
+                            <label for="project-name">Project Name</label>
+                            <input type="text" id="project-name" placeholder="e.g., Westside Data Center">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="facility-type">Facility Type</label>
+                                <select id="facility-type">
+                                    <option value="">Select type...</option>
+                                    <option value="data-center-iii">Data Center — Tier III</option>
+                                    <option value="data-center-iv">Data Center — Tier IV</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="critical-ops">Critical Operations</option>
+                                    <option value="industrial">Industrial</option>
+                                    <option value="municipal">Municipal</option>
+                                    <option value="standard">Standard Backup</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" placeholder="e.g., Dallas, TX">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generator Configuration Card -->
+                <div class="card" data-card="generator-config">
+                    <div class="card-header" data-collapse="generator-config">
+                        <div class="card-header-left">
+                            <span class="card-icon">&#9889;</span>
+                            <h2>Generator Configuration</h2>
+                            <span class="badge badge-required">Required</span>
+                        </div>
+                        <span class="collapse-icon">&#9662;</span>
+                    </div>
+                    <div class="card-body" id="generator-config">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gen-capacity">Generator Capacity</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="gen-capacity" min="50" max="10000" step="50" placeholder="2000">
+                                    <span class="input-unit">kW each</span>
+                                </div>
+                                <span class="hint">Typical range: 500–3,000 kW</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="gen-count">Number of Generators</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="gen-count" min="1" max="50" step="1" placeholder="4">
+                                    <span class="input-unit">units</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="load-factor">Load Factor</label>
+                            <div class="slider-container">
+                                <input type="range" id="load-factor" min="25" max="100" step="25" value="75">
+                                <div class="slider-labels">
+                                    <span>25%</span>
+                                    <span>50%</span>
+                                    <span>75%</span>
+                                    <span>100%</span>
+                                </div>
+                                <div class="slider-value-display">
+                                    <span class="slider-badge" id="load-factor-display">75%</span>
+                                </div>
+                            </div>
+                            <span class="hint">75% is typical for most facilities</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Runtime Requirements Card -->
+                <div class="card" data-card="runtime-config">
+                    <div class="card-header" data-collapse="runtime-config">
+                        <div class="card-header-left">
+                            <span class="card-icon">&#9201;</span>
+                            <h2>Runtime Requirements</h2>
+                            <span class="badge badge-required">Required</span>
+                        </div>
+                        <span class="collapse-icon">&#9662;</span>
+                    </div>
+                    <div class="card-body" id="runtime-config">
+                        <div class="form-group">
+                            <label for="runtime-mode">Runtime Selection</label>
+                            <select id="runtime-mode">
+                                <option value="preset">Select by facility type</option>
+                                <option value="custom">Enter custom runtime</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="preset-runtime-group">
+                            <label for="runtime-preset">Facility Standard</label>
+                            <select id="runtime-preset">
+                                <option value="72">Data Center — Tier III (72 hours / 3 days)</option>
+                                <option value="96">Data Center — Tier IV (96 hours / 4 days)</option>
+                                <option value="96">Healthcare — NFPA 110 Type 1 (96 hours / 4 days)</option>
+                                <option value="48">Critical Operations (48 hours / 2 days)</option>
+                                <option value="24">Standard Backup (24 hours / 1 day)</option>
+                            </select>
+                            <span class="hint">Per NFPA 110 minimum runtime requirements</span>
+                        </div>
+                        <div class="form-group hidden" id="custom-runtime-group">
+                            <label for="runtime-custom">Custom Runtime</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="runtime-custom" min="1" max="720" step="1" placeholder="72">
+                                <span class="input-unit">hours</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="safety-factor">Safety Factor</label>
+                            <div class="slider-container">
+                                <input type="range" id="safety-factor" min="1.0" max="1.25" step="0.05" value="1.1">
+                                <div class="slider-labels">
+                                    <span>1.00</span>
+                                    <span>1.10</span>
+                                    <span>1.20</span>
+                                    <span>1.25</span>
+                                </div>
+                                <div class="slider-value-display">
+                                    <span class="slider-badge" id="safety-factor-display">1.10</span>
+                                </div>
+                            </div>
+                            <span class="hint">10–25% margin for heel, measurement uncertainty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day Tank Configuration Card -->
+                <div class="card" data-card="day-tank-config">
+                    <div class="card-header" data-collapse="day-tank-config">
+                        <div class="card-header-left">
+                            <span class="card-icon">&#128738;</span>
+                            <h2>Day Tank Configuration</h2>
+                            <span class="badge badge-optional">Optional</span>
+                        </div>
+                        <span class="collapse-icon">&#9662;</span>
+                    </div>
+                    <div class="card-body" id="day-tank-config">
+                        <div class="form-group">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="include-day-tank" checked>
+                                <span>Include day tank sizing</span>
+                            </label>
+                            <span class="hint">Day tanks provide immediate fuel supply to generators, fed from main storage</span>
+                        </div>
+                        <div id="day-tank-options">
+                            <div class="form-group">
+                                <label for="day-tank-runtime">Day Tank Runtime</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="day-tank-runtime" min="1" max="8" step="0.5" value="2">
+                                    <span class="input-unit">hours</span>
+                                </div>
+                                <span class="hint">NFPA 110 minimum: 1–2 hours. Typical: 2–4 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <button class="calculate-btn" id="calculate-btn">
+                    Calculate Fuel System
+                </button>
+
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="results-column">
+                <!-- Results Card -->
+                <div class="card results-card">
+                    <div class="card-header results-header">
+                        <div class="card-header-left">
+                            <h2>Fuel System Sizing Results</h2>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Placeholder -->
+                        <div class="results-placeholder" id="results-placeholder">
+                            <div class="placeholder-icon">&#9981;</div>
+                            <p>Enter generator configuration and runtime requirements, then click <strong>Calculate</strong> to size your fuel system.</p>
+                        </div>
+
+                        <!-- Error Display -->
+                        <div class="error-card hidden" id="error-card">
+                            <p id="error-message"></p>
+                        </div>
+
+                        <!-- Results Content -->
+                        <div class="results-content hidden" id="results-content">
+                            <!-- Generator Summary -->
+                            <div class="results-section">
+                                <h3 class="section-heading">Generator Summary</h3>
+                                <div class="result-row highlight">
+                                    <span class="result-label">Total Generator Capacity</span>
+                                    <span class="result-value" id="res-total-capacity">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Configuration</span>
+                                    <span class="result-value" id="res-configuration">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Load Factor</span>
+                                    <span class="result-value" id="res-load-factor">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Runtime Requirement</span>
+                                    <span class="result-value" id="res-runtime">—</span>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Consumption -->
+                            <div class="results-section">
+                                <h3 class="section-heading">Fuel Consumption</h3>
+                                <div class="result-row highlight">
+                                    <span class="result-label">Consumption Rate</span>
+                                    <span class="result-value" id="res-consumption-rate">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Total Fuel Required</span>
+                                    <span class="result-value" id="res-total-fuel">—</span>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Main Storage -->
+                            <div class="results-section">
+                                <h3 class="section-heading">Main Storage</h3>
+                                <div class="result-row highlight">
+                                    <span class="result-label">Required Capacity</span>
+                                    <span class="result-value" id="res-main-tank-capacity">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Suggested Tank Size</span>
+                                    <span class="result-value" id="res-suggested-tank">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Recommended Tank Type</span>
+                                    <span class="result-value" id="res-tank-type">—</span>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Day Tank -->
+                            <div class="results-section" id="day-tank-results">
+                                <h3 class="section-heading">Day Tank</h3>
+                                <div class="result-row highlight">
+                                    <span class="result-label">Day Tank Capacity (per gen)</span>
+                                    <span class="result-value" id="res-day-tank-each">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Total Day Tank Volume</span>
+                                    <span class="result-value" id="res-day-tank-total">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Day Tank Runtime</span>
+                                    <span class="result-value" id="res-day-tank-runtime">—</span>
+                                </div>
+                            </div>
+
+                            <hr id="day-tank-hr">
+
+                            <!-- Transfer System -->
+                            <div class="results-section" id="transfer-results">
+                                <h3 class="section-heading">Transfer System</h3>
+                                <div class="result-row highlight">
+                                    <span class="result-label">Transfer Pump Size</span>
+                                    <span class="result-value" id="res-transfer-pump">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Transfer Line Size</span>
+                                    <span class="result-value" id="res-transfer-line">—</span>
+                                </div>
+                            </div>
+
+                            <hr id="transfer-hr">
+
+                            <!-- Fill System -->
+                            <div class="results-section">
+                                <h3 class="section-heading">Fill System</h3>
+                                <div class="result-row highlight">
+                                    <span class="result-label">Fill Line Size</span>
+                                    <span class="result-value" id="res-fill-line">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Est. Fill Time (9,000 gal truck)</span>
+                                    <span class="result-value" id="res-fill-time">—</span>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Venting -->
+                            <div class="results-section">
+                                <h3 class="section-heading">Venting</h3>
+                                <div class="result-row highlight">
+                                    <span class="result-label">Normal Vent Size</span>
+                                    <span class="result-value" id="res-vent-normal">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Emergency Vent</span>
+                                    <span class="result-value" id="res-vent-emergency">—</span>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Supply Lines -->
+                            <div class="results-section">
+                                <h3 class="section-heading">Supply Lines (to Generator)</h3>
+                                <div class="result-row">
+                                    <span class="result-label">Supply/Return Line Size</span>
+                                    <span class="result-value" id="res-supply-line">—</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Flow Per Generator</span>
+                                    <span class="result-value" id="res-supply-flow">—</span>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Code References -->
+                            <div class="results-section">
+                                <h3 class="section-heading">Applicable Codes</h3>
+                                <div class="code-references">
+                                    <div class="code-ref">
+                                        <span class="code-tag">NFPA 110</span>
+                                        <span class="code-desc">Emergency and Standby Power Systems</span>
+                                    </div>
+                                    <div class="code-ref">
+                                        <span class="code-tag">NFPA 30</span>
+                                        <span class="code-desc">Flammable and Combustible Liquids Code</span>
+                                    </div>
+                                    <div class="code-ref">
+                                        <span class="code-tag">NFPA 37</span>
+                                        <span class="code-desc">Stationary Combustion Engines and Gas Turbines</span>
+                                    </div>
+                                    <div class="code-ref">
+                                        <span class="code-tag">UL 142</span>
+                                        <span class="code-desc">Steel Aboveground Tanks</span>
+                                    </div>
+                                    <div class="code-ref">
+                                        <span class="code-tag">API 650</span>
+                                        <span class="code-desc">Welded Steel Tanks for Oil Storage</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Disclaimer -->
+                            <div class="disclaimer">
+                                <p>This screening-level estimate is for preliminary planning only. Results are based on industry rules of thumb and published code requirements. For detailed fuel system design including P&amp;IDs, equipment specifications, and code compliance documentation, contact Franc Engineering.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Card -->
+                <div class="card cta-card">
+                    <h3>Need a Complete Fuel System Design?</h3>
+                    <p>Franc Engineering provides PE-stamped fuel system design packages including P&amp;IDs, tank specifications, piping design, and full NFPA compliance documentation.</p>
+                    <a href="https://www.franc.engineering" class="cta-btn" target="_blank" rel="noopener">Contact Franc Engineering</a>
+                </div>
+
+                <!-- PDF Export Card -->
+                <div class="card pdf-card hidden" id="pdf-card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <h2>Export Results</h2>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="pdf-description">Get a professional PDF report of your fuel system sizing results.</p>
+                        <div class="form-group">
+                            <label for="pdf-email">Email Address</label>
+                            <input type="email" id="pdf-email" placeholder="engineer@company.com">
+                            <span class="hint">We'll send a copy to your inbox</span>
+                        </div>
+                        <button class="pdf-btn" id="pdf-btn">Download PDF Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-brand">&copy; 2025 Franc Engineering. All rights reserved.</p>
+            <p class="footer-disclaimer">This tool provides screening-level estimates for preliminary planning only. All fuel system designs must be reviewed and stamped by a licensed Professional Engineer. Franc Engineering assumes no liability for designs based solely on this calculator output.</p>
+        </div>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+    <script src="js/pdf.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

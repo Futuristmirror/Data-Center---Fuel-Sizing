@@ -1,0 +1,721 @@
+/* ============================================
+   Franc Engineering — Generator Fuel System Sizing
+   Design system matching existing Franc tools
+   ============================================ */
+
+/* CSS Custom Properties */
+:root {
+    /* Brand colors (Sky Blue) */
+    --brand-50: #f0f9ff;
+    --brand-100: #e0f2fe;
+    --brand-200: #bae6fd;
+    --brand-300: #7dd3fc;
+    --brand-400: #38bdf8;
+    --brand-500: #0ea5e9;
+    --brand-600: #0284c7;
+    --brand-700: #0369a1;
+    --brand-800: #075985;
+    --brand-900: #0c4a6e;
+
+    /* Neutral grays */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+
+    /* Functional */
+    --success: #059669;
+    --warning: #d97706;
+    --error: #dc2626;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--gray-900);
+    background-color: var(--gray-50);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--gray-200);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+}
+
+.logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--brand-500);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-company {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.logo-tool {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+.nav-label {
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+    background: var(--gray-100);
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+}
+
+/* ============================================
+   Container & Layout
+   ============================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    width: 100%;
+}
+
+.main-content {
+    flex: 1;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+.intro {
+    margin-bottom: 1.5rem;
+}
+
+.intro p {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+    max-width: 800px;
+    line-height: 1.7;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.input-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.results-column {
+    position: sticky;
+    top: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+.card {
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+}
+
+.card-header:hover {
+    background: var(--gray-100);
+}
+
+.card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-icon {
+    font-size: 1rem;
+}
+
+.card-header h2 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.collapse-icon {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    transition: transform 0.2s ease;
+}
+
+.card.collapsed .collapse-icon {
+    transform: rotate(-90deg);
+}
+
+.card.collapsed .card-body {
+    display: none;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+/* Badges */
+.badge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+}
+
+.badge-required {
+    background: var(--brand-50);
+    color: var(--brand-700);
+}
+
+.badge-optional {
+    background: var(--gray-100);
+    color: var(--gray-500);
+}
+
+/* ============================================
+   Form Elements
+   ============================================ */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 0.25rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="email"],
+.form-group select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--gray-900);
+    background: #fff;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.375rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--brand-500);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.input-with-unit {
+    display: flex;
+}
+
+.input-with-unit input {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-right: none !important;
+    flex: 1;
+    min-width: 0;
+}
+
+.input-unit {
+    display: flex;
+    align-items: center;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-300);
+    border-left: none;
+    border-radius: 0 0.375rem 0.375rem 0;
+    white-space: nowrap;
+}
+
+.hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    margin-top: 0.25rem;
+}
+
+/* Toggle / Checkbox */
+.toggle-label {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 500 !important;
+}
+
+.toggle-label input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--brand-500);
+}
+
+/* Slider */
+.slider-container {
+    padding: 0.25rem 0;
+}
+
+.slider-container input[type="range"] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--gray-200);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--brand-500);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.slider-container input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--brand-500);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+    font-size: 0.6875rem;
+    color: var(--gray-400);
+}
+
+.slider-value-display {
+    text-align: center;
+    margin-top: 0.375rem;
+}
+
+.slider-badge {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 0.125rem 0.75rem;
+    border-radius: 9999px;
+}
+
+/* Hidden utility */
+.hidden {
+    display: none !important;
+}
+
+/* ============================================
+   Calculate Button
+   ============================================ */
+.calculate-btn {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    background: var(--brand-600);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.calculate-btn:hover {
+    background: var(--brand-700);
+}
+
+.calculate-btn:active {
+    background: var(--brand-800);
+    transform: scale(0.99);
+}
+
+/* ============================================
+   Results
+   ============================================ */
+.results-card {
+    border-color: var(--brand-200);
+}
+
+.results-header {
+    background: var(--brand-50);
+    border-bottom-color: var(--brand-100);
+    cursor: default;
+}
+
+.results-header:hover {
+    background: var(--brand-50);
+}
+
+.results-header h2 {
+    color: var(--brand-800);
+}
+
+.results-placeholder {
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+.placeholder-icon {
+    font-size: 2.5rem;
+    opacity: 0.5;
+    margin-bottom: 0.75rem;
+}
+
+.results-placeholder p {
+    font-size: 0.875rem;
+    color: var(--gray-400);
+    max-width: 280px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.results-content hr {
+    border: none;
+    border-top: 1px solid var(--gray-100);
+    margin: 0.75rem 0;
+}
+
+.results-section {
+    padding: 0.25rem 0;
+}
+
+.section-heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray-400);
+    margin-bottom: 0.5rem;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.3rem 0;
+    gap: 1rem;
+}
+
+.result-row.highlight {
+    background: var(--brand-50);
+    margin: 0.15rem -1rem;
+    padding: 0.4rem 1rem;
+    border-radius: 0.25rem;
+}
+
+.result-label {
+    font-size: 0.8125rem;
+    color: var(--gray-600);
+}
+
+.result-value {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Code References */
+.code-references {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.code-ref {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.code-tag {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+    font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+}
+
+.code-desc {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+/* Disclaimer */
+.disclaimer {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.disclaimer p {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    line-height: 1.6;
+}
+
+/* Error Card */
+.error-card {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 0.375rem;
+    padding: 0.75rem 1rem;
+}
+
+.error-card p {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--error);
+}
+
+/* ============================================
+   CTA Card
+   ============================================ */
+.cta-card {
+    border-color: var(--brand-200);
+    background: linear-gradient(135deg, var(--brand-50), #fff);
+    padding: 1.25rem;
+}
+
+.cta-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--brand-900);
+    margin-bottom: 0.5rem;
+}
+
+.cta-card p {
+    font-size: 0.8125rem;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--brand-600);
+    border-radius: 0.375rem;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.cta-btn:hover {
+    background: var(--brand-700);
+}
+
+/* ============================================
+   PDF Card
+   ============================================ */
+.pdf-card .card-header {
+    cursor: default;
+}
+
+.pdf-card .card-header:hover {
+    background: var(--gray-50);
+}
+
+.pdf-description {
+    font-size: 0.8125rem;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+}
+
+.pdf-btn {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    border: 1px solid var(--brand-200);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pdf-btn:hover {
+    background: var(--brand-100);
+    border-color: var(--brand-300);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+    background: var(--gray-800);
+    padding: 2rem 0;
+    margin-top: auto;
+    text-align: center;
+}
+
+.footer-brand {
+    font-size: 0.8125rem;
+    color: var(--gray-400);
+    margin-bottom: 0.5rem;
+}
+
+.footer-disclaimer {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 900px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-column {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        flex-direction: column;
+        height: auto;
+        padding: 0.75rem 0;
+        gap: 0.375rem;
+    }
+
+    .nav-label {
+        align-self: flex-start;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .result-row {
+        flex-direction: column;
+        gap: 0.125rem;
+    }
+
+    .result-value {
+        text-align: left;
+    }
+}
